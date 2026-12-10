@@ -120,6 +120,13 @@ export function Footer() {
             >
               Studio Academy
             </a>
+            <a
+              href="https://studioacademy.courses/"
+              className="hover:text-white/80 transition-colors"
+              title="Studio Academy courses: 5G, 6G, AI, IoT, drone and robotics certifications by MakeMyTechnology"
+            >
+              Studio Academy courses
+            </a>
             <Link href="/privacy" className="hover:text-white/80 transition-colors">
               Privacy
             </Link>

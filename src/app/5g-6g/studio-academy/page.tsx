@@ -290,6 +290,16 @@ export default function StudioAcademyPage() {
                   studioacademy.makemytechnology.com
                 </span>
               </p>
+              <p className="mt-2 text-xs text-skyLight/60">
+                All Studio Academy certification courses (5G, 6G, AI, IoT, drones,
+                robotics and quantum):{" "}
+                <a
+                  href="https://studioacademy.courses/"
+                  className="text-skyLight/85 font-medium underline hover:text-white"
+                >
+                  studioacademy.courses
+                </a>
+              </p>
             </div>
           </Reveal>
 
