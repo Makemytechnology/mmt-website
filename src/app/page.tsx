@@ -117,6 +117,30 @@ export default function HomePage() {
                   className="text-coral shrink-0 group-hover:translate-x-0.5 transition-transform"
                 />
               </Link>
+
+              {/* Small, unobtrusive Campus Connect partner note */}
+              <Link
+                href="/campus-connect"
+                aria-label="Campus Connect — become a Studio Academy partner and earn a commission"
+                className="group mt-3 flex items-center gap-3 rounded-xl bg-white ring-1 ring-line px-4 py-2.5 hover:ring-coral/40 hover:shadow-sm transition"
+              >
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-coral/10 text-coral shrink-0">
+                  <Handshake size={16} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold text-navy leading-tight">
+                    Become a partner — earn on every student
+                  </span>
+                  <span className="block text-[0.7rem] text-muted leading-snug">
+                    Campus Connect · partner programme
+                  </span>
+                </span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="text-coral shrink-0 group-hover:translate-x-0.5 transition-transform"
+                />
+              </Link>
             </Reveal>
           </div>
           <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
