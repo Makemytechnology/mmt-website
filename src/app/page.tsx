@@ -16,6 +16,27 @@ const industryVerticals = [
   { name: "Mining", icon: Pickaxe },
 ];
 
+// Scrolling "New updates" ticker on the home page.
+const newUpdates: { text: string; href?: string; external?: boolean; isNew?: boolean }[] = [
+  {
+    text: "Campus Connect partner programme is live — earn a commission on every student you bring",
+    href: "/campus-connect",
+    isNew: true,
+  },
+  {
+    text: "New course: Private 5G SA with OpenAirInterface — now live on Studio Academy",
+    href: "https://studioacademy.makemytechnology.com/",
+    external: true,
+    isNew: true,
+  },
+  {
+    text: "Earn a certificate for every Studio Academy course",
+    href: "/5g-6g/studio-academy#certification",
+  },
+  { text: "Drone Technology & UAV Systems course — coming soon" },
+  { text: "MakeMyTechnology is now an NVIDIA Inception Program member" },
+];
+
 export const metadata: Metadata = {
   title: "MakeMyTechnology",
   description:
@@ -190,6 +211,76 @@ export default function HomePage() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* NEW UPDATES — scrolling announcement ticker */}
+      <section
+        className="relative bg-navyDeep border-y border-white/5 overflow-hidden"
+        style={{ ["--marquee-bg" as string]: "#061428" } as React.CSSProperties}
+        aria-label="Latest updates"
+      >
+        <div className="flex items-stretch">
+          {/* Fixed "NEW UPDATES" tag with a live pulse */}
+          <div className="relative z-20 shrink-0 flex items-center gap-2 bg-coral text-white pl-5 pr-4 md:pl-8 md:pr-5">
+            <span aria-hidden className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-white/80 opacity-75 animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+            </span>
+            <span className="text-[0.65rem] md:text-xs font-bold uppercase tracking-[0.18em] whitespace-nowrap">
+              New updates
+            </span>
+          </div>
+
+          {/* Scrolling announcements */}
+          <div className="relative min-w-0 flex-1">
+            <Marquee speed={38}>
+              {newUpdates.map((u) => {
+                const body = (
+                  <>
+                    <span className="w-1.5 h-1.5 rounded-full bg-coral shrink-0" aria-hidden />
+                    <span>{u.text}</span>
+                    {u.isNew ? (
+                      <span className="rounded-full bg-coral/20 text-coral ring-1 ring-inset ring-coral/40 px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-[0.14em]">
+                        New
+                      </span>
+                    ) : null}
+                  </>
+                );
+                const cls =
+                  "inline-flex items-center gap-2 text-xs md:text-sm font-medium whitespace-nowrap";
+                if (u.href && u.external) {
+                  return (
+                    <a
+                      key={u.text}
+                      href={u.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${cls} text-white/85 hover:text-coral transition-colors`}
+                    >
+                      {body}
+                    </a>
+                  );
+                }
+                if (u.href) {
+                  return (
+                    <Link
+                      key={u.text}
+                      href={u.href}
+                      className={`${cls} text-white/85 hover:text-coral transition-colors`}
+                    >
+                      {body}
+                    </Link>
+                  );
+                }
+                return (
+                  <span key={u.text} className={`${cls} text-white/80`}>
+                    {body}
+                  </span>
+                );
+              })}
+            </Marquee>
+          </div>
         </div>
       </section>
 
