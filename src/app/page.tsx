@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SetupSlideshow } from "@/components/SetupSlideshow";
 import Link from "next/link";
-import { TrainFront, Shield, Building2, Zap, Anchor, Pickaxe, ChevronRight, Download, ArrowRight, Award, Rocket, ArrowUpRight } from "lucide-react";
+import { TrainFront, Shield, Building2, Zap, Anchor, Pickaxe, ChevronRight, Download, ArrowRight, Award, Rocket, ArrowUpRight, Handshake } from "lucide-react";
 import { VerticalCard } from "@/components/VerticalCard";
 import { Reveal } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
@@ -163,6 +163,42 @@ export default function HomePage() {
                     className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                   />
                 </a>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* CAMPUS CONNECT — partner programme teaser */}
+      <section className="bg-bgAlt border-t border-line">
+        <div className="container-x py-10 md:py-12">
+          <Reveal>
+            <div className="rounded-2xl bg-white ring-1 ring-line p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-6 justify-between hover:ring-coral/40 transition">
+              <div className="min-w-0">
+                <p className="inline-flex items-center gap-2 text-[0.65rem] md:text-xs font-bold uppercase tracking-[0.2em] text-coral">
+                  <Handshake size={14} aria-hidden="true" /> Campus Connect · Partner programme
+                </p>
+                <h2 className="mt-2 font-display text-xl md:text-2xl font-bold text-navy leading-tight">
+                  Bring students to Studio Academy — and earn on every one.
+                </h2>
+                <p className="mt-1.5 text-sm text-ink2 max-w-2xl">
+                  Partner directly with the makers of Studio Academy. Get your own
+                  partner code and share links, and earn a commission on every student
+                  who pays for a course through you.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <Link
+                  href="/campus-connect"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-coral text-white font-semibold px-6 py-3 text-sm shadow-lg shadow-coral/30 hover:bg-coral/90 transition whitespace-nowrap"
+                >
+                  Become a partner
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="group-hover:translate-x-0.5 transition-transform"
+                  />
+                </Link>
               </div>
             </div>
           </Reveal>

@@ -127,6 +127,13 @@ export function Footer() {
             >
               Studio Academy courses
             </a>
+            <Link
+              href="/campus-connect"
+              className="hover:text-white/80 transition-colors"
+              title="Campus Connect — become a Studio Academy partner and earn a commission on every student you bring"
+            >
+              Partner with us
+            </Link>
             <Link href="/privacy" className="hover:text-white/80 transition-colors">
               Privacy
             </Link>

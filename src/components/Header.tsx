@@ -17,6 +17,7 @@ const navLinks: { href: string; label: string; external?: boolean }[] = [
   { href: "/drone-corridor", label: "Robotics" },
   { href: "/quantum", label: "Quantum" },
   { href: LMS_URL, label: "Certification", external: true },
+  { href: "/campus-connect", label: "Partner with us" },
   { href: "/contact", label: "Contact us" },
 ];
 

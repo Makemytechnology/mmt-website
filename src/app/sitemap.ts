@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ai",
     "/drone-corridor",
     "/quantum",
+    "/campus-connect",
     "/contact",
     "/documents/gnb-specifications",
     "/documents/studio-5g-manual",
