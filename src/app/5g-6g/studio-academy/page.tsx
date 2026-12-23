@@ -24,6 +24,7 @@ import {
 import { ButtonLink } from "@/components/Button";
 import { StatusPill } from "@/components/StatusPill";
 import { Reveal } from "@/components/Reveal";
+import { FacultyTestimonials } from "@/components/FacultyTestimonials";
 import { newlyLiveCourses, upcomingCourses } from "@/content/launch";
 
 export const metadata: Metadata = {
@@ -699,6 +700,9 @@ export default function StudioAcademyPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* What faculty say — FDP testimonials */}
+      <FacultyTestimonials />
 
       {/* Campus Connect — partner programme teaser */}
       <section className="bg-bg section-y">

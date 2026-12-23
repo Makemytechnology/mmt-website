@@ -22,6 +22,7 @@ import {
 import { ButtonLink } from "@/components/Button";
 import { StatusPill } from "@/components/StatusPill";
 import { Reveal } from "@/components/Reveal";
+import { FacultyTestimonials } from "@/components/FacultyTestimonials";
 import { CAMPUS_CONNECT } from "@/content/campus-connect";
 
 export const metadata: Metadata = {
@@ -344,6 +345,9 @@ export default function CampusConnectPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* What faculty say — FDP testimonials */}
+      <FacultyTestimonials />
 
       {/* FAQ */}
       <section className="bg-bgAlt section-y">

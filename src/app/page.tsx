@@ -5,6 +5,7 @@ import { TrainFront, Shield, Building2, Zap, Anchor, Pickaxe, ChevronRight, Down
 import { VerticalCard } from "@/components/VerticalCard";
 import { Reveal } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
+import { FacultyTestimonials } from "@/components/FacultyTestimonials";
 import { verticals } from "@/content/verticals";
 
 const industryVerticals = [
@@ -555,6 +556,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* What faculty say — FDP testimonials */}
+      <FacultyTestimonials />
 
       {/* About / contact card */}
       <section className="bg-white py-12 md:py-16 border-t border-line">
