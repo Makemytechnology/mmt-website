@@ -60,7 +60,7 @@ export function StudioProductCard({ p }: { p: StudioProduct }) {
           ))}
         </ul>
 
-        <div className="mt-auto pt-2 flex items-center justify-between gap-3">
+        <div className="mt-auto pt-2 flex flex-wrap items-center justify-between gap-3">
           {linkable && p.href ? (
             <Link
               href={p.href}
@@ -76,7 +76,7 @@ export function StudioProductCard({ p }: { p: StudioProduct }) {
             </span>
           )}
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             {p.visit ? (
               <a
                 href={p.visit.href}

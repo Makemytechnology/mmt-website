@@ -241,7 +241,7 @@ export default function StudioTestbenchPage() {
               non-spec responses.
             </p>
           </Reveal>
-          <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          <ul className="mt-8 grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {suites.map((s) => (
               <li
                 key={s.id}
@@ -250,7 +250,7 @@ export default function StudioTestbenchPage() {
                 <span className="font-mono text-[0.7rem] text-muted w-6 text-right shrink-0">
                   {s.id}
                 </span>
-                <span className="flex-1 text-sm font-semibold text-navy truncate">
+                <span className="flex-1 min-w-0 text-sm font-semibold text-navy leading-snug">
                   {s.name}
                 </span>
                 <span className="font-mono text-xs text-coral font-semibold shrink-0">

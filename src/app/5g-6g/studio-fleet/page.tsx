@@ -296,7 +296,7 @@ export default function StudioFleetPage() {
               tests, traffic, drive tests, decoded logs, AI, and OAM — under one URL.
             </p>
           </Reveal>
-          <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          <ul className="mt-8 grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {webSections.map((s, i) => (
               <li
                 key={s}
@@ -305,7 +305,7 @@ export default function StudioFleetPage() {
                 <span className="font-mono text-[0.7rem] text-muted w-6 text-right shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="flex-1 text-sm font-semibold text-navy truncate">{s}</span>
+                <span className="flex-1 min-w-0 text-sm font-semibold text-navy leading-snug">{s}</span>
               </li>
             ))}
           </ul>

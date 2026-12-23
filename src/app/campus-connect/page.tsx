@@ -346,7 +346,7 @@ export default function CampusConnectPage() {
         </div>
       </section>
 
-      {/* What faculty say — FDP testimonials */}
+      {/* What faculty say — testimonials */}
       <FacultyTestimonials />
 
       {/* FAQ */}

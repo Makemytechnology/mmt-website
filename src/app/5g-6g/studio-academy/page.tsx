@@ -679,7 +679,7 @@ export default function StudioAcademyPage() {
                 </h2>
                 <p className="mt-2 text-sm md:text-base text-skyLight/80 max-w-2xl">
                   Studio Academy is live at
-                  <span className="text-white font-semibold"> studioacademy.makemytechnology.com</span> —
+                  <span className="text-white font-semibold [overflow-wrap:anywhere]"> studioacademy.makemytechnology.com</span> —
                   sign in and work through every course (5G System Engineering and GNU
                   Radio &amp; Wireless, Basics &amp; Advanced) with the AI tutor and
                   live-equipment labs, then download your certificate of completion when
@@ -701,7 +701,7 @@ export default function StudioAcademyPage() {
         </div>
       </section>
 
-      {/* What faculty say — FDP testimonials */}
+      {/* What faculty say — testimonials */}
       <FacultyTestimonials />
 
       {/* Campus Connect — partner programme teaser */}

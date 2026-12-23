@@ -39,7 +39,7 @@ export function Header() {
       <div className="container-x flex items-center justify-between h-16 md:h-20 gap-4">
         <Link
           href="/"
-          className="flex items-center gap-3 focus-ring rounded-md"
+          className="flex shrink-0 items-center gap-2 sm:gap-3 focus-ring rounded-md"
           aria-label="MakeMyTechnology home"
           onClick={() => setOpen(false)}
         >
@@ -48,19 +48,21 @@ export function Header() {
             alt=""
             width={48}
             height={48}
-            className="object-contain"
+            className="object-contain w-10 h-10 sm:w-12 sm:h-12"
             priority
           />
           <span
             translate="no"
-            className="notranslate text-[0.7rem] md:text-xs tracking-[0.22em] uppercase text-gold font-semibold"
+            className="notranslate whitespace-nowrap text-[0.7rem] md:text-xs tracking-[0.12em] sm:tracking-[0.22em] uppercase text-gold font-semibold"
           >
             MakeMyTechnology
           </span>
         </Link>
 
-        {/* Desktop nav — active link gets coral text + a coral underline pill */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+        {/* Desktop nav — active link gets coral text + a coral underline pill.
+            Ten links need real width: below xl the menu button is used instead,
+            and the spacing opens up from 1400px. Labels never wrap. */}
+        <nav className="hidden xl:flex shrink-0 items-center gap-0 min-[1400px]:gap-1" aria-label="Primary">
           {navLinks.map((l) => {
             if (l.external) {
               return (
@@ -69,7 +71,7 @@ export function Header() {
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative inline-flex items-center gap-1 px-3 py-2 text-xs uppercase tracking-wider font-semibold rounded-md focus-ring transition-colors text-white/75 hover:text-coral hover:bg-white/5"
+                  className="relative inline-flex items-center gap-1 whitespace-nowrap px-2 min-[1400px]:px-3 py-2 text-xs uppercase tracking-wider font-semibold rounded-md focus-ring transition-colors text-white/75 hover:text-coral hover:bg-white/5"
                 >
                   {l.label}
                   <ArrowUpRight size={13} aria-hidden />
@@ -82,7 +84,7 @@ export function Header() {
                 key={l.href}
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative px-3 py-2 text-xs uppercase tracking-wider font-semibold rounded-md focus-ring transition-colors ${
+                className={`relative whitespace-nowrap px-2 min-[1400px]:px-3 py-2 text-xs uppercase tracking-wider font-semibold rounded-md focus-ring transition-colors ${
                   active
                     ? "text-coral bg-white/5"
                     : "text-white/75 hover:text-coral hover:bg-white/5"
@@ -93,7 +95,7 @@ export function Header() {
                 {active ? (
                   <span
                     aria-hidden
-                    className="absolute left-3 right-3 -bottom-[2px] h-[2px] bg-coral rounded-full"
+                    className="absolute left-2 right-2 min-[1400px]:left-3 min-[1400px]:right-3 -bottom-[2px] h-[2px] bg-coral rounded-full"
                   />
                 ) : null}
               </Link>
@@ -101,16 +103,16 @@ export function Header() {
           })}
         </nav>
 
-        {/* Direct contact details — phone + email shown in the top-right
-            instead of a "Contact" CTA button. */}
-        <div className="hidden lg:flex items-center gap-5 text-xs">
+        {/* Direct contact details — icons only from 2xl, full phone + email once
+            there is room (1800px). Smaller widths have them in the menu/footer. */}
+        <div className="hidden 2xl:flex shrink-0 items-center gap-4 min-[1800px]:gap-5 text-xs">
           <a
             href="tel:+916361031970"
             className="inline-flex items-center gap-2 text-white/85 hover:text-coral focus-ring rounded transition-colors"
             aria-label="Call MakeMyTechnology"
           >
             <Phone size={14} className="text-coral" aria-hidden />
-            <span className="font-semibold tracking-wide">+91 63610 31970</span>
+            <span className="hidden min-[1800px]:inline whitespace-nowrap font-semibold tracking-wide">+91 63610 31970</span>
           </a>
           <span aria-hidden className="h-4 w-px bg-white/15" />
           <a
@@ -119,12 +121,12 @@ export function Header() {
             aria-label="Email MakeMyTechnology"
           >
             <Mail size={14} className="text-coral" aria-hidden />
-            <span className="font-semibold tracking-wide">info@makemytechnology.com</span>
+            <span className="hidden min-[1800px]:inline whitespace-nowrap font-semibold tracking-wide">info@makemytechnology.com</span>
           </a>
         </div>
 
         {/* Mobile: show the current page name inline so you always know where you are */}
-        <div className="lg:hidden flex items-center gap-3 ml-auto">
+        <div className="xl:hidden flex items-center gap-3 ml-auto">
           <span
             className="text-[0.6rem] tracking-[0.22em] uppercase font-bold text-coral hidden sm:inline"
             aria-hidden
@@ -148,7 +150,7 @@ export function Header() {
       {open ? (
         <nav
           id="mobile-nav"
-          className="lg:hidden border-t border-white/5 bg-navyDeep"
+          className="xl:hidden border-t border-white/5 bg-navyDeep"
           aria-label="Mobile primary"
         >
           <div className="container-x py-4 flex flex-col gap-1">
