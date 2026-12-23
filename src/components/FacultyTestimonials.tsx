@@ -137,8 +137,9 @@ export function FacultyTestimonials() {
           <p className="eyebrow text-coral">Faculty voices</p>
           <h2 className="display-h2 text-navy mt-3 max-w-3xl">What faculty say.</h2>
           <p className="mt-3 text-sm md:text-base text-muted max-w-3xl">
-            Feedback from faculty who attended our Industrial Certification Programme
-            (FDP), 17&ndash;18 December 2026.
+            What partner colleges and faculty say about working with
+            MakeMyTechnology &mdash; across our labs, Studio Academy courses and
+            certification programmes.
           </p>
         </Reveal>
 
@@ -168,6 +169,16 @@ export function FacultyTestimonials() {
               </figcaption>
             </div>
           </figure>
+        </Reveal>
+
+        {/* FDP group label — the cards and strip below are from the FDP */}
+        <Reveal delay={0.08}>
+          <div className="mt-14">
+            <p className="eyebrow text-coral">Industrial Certification Programme (FDP)</p>
+            <p className="mt-2 text-sm text-muted max-w-3xl">
+              Feedback from faculty who attended our FDP, 17&ndash;18 December 2026.
+            </p>
+          </div>
         </Reveal>
 
         {/* Four prominent cards */}
