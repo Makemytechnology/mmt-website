@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Mail, Phone, ArrowUpRight } from "lucide-react";
 
-const LMS_URL = "https://studioacademy.makemytechnology.com/";
+const LMS_URL = "https://studioacademy.courses/";
 
 const navLinks: { href: string; label: string; external?: boolean }[] = [
   { href: "/", label: "Home" },

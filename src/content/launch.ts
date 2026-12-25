@@ -22,7 +22,7 @@ export const newlyLiveCourses: Course[] = [
     blurb:
       "Build a complete private 5G Standalone network from open-source code on your own laptop — the OpenAirInterface 5G Core, gNB and nrUE in the RF simulator — and read it at every layer in Wireshark. No radio hardware needed; optional chapters move the gNB onto a real USRP B210.",
     tags: ["5G SA · OAI", "RF simulator", "USRP B210 (optional)"],
-    href: "https://studioacademy.makemytechnology.com/",
+    href: "https://studioacademy.courses/",
   },
 ];
 

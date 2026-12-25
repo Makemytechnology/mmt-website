@@ -259,7 +259,7 @@ export default function StudioAcademyPage() {
               </p>
               <div className="mt-6 flex flex-wrap justify-center items-center gap-4">
                 <ButtonLink
-                  href="https://studioacademy.makemytechnology.com/"
+                  href="https://studioacademy.courses/"
                   external
                   variant="primary"
                   size="lg"
@@ -287,12 +287,6 @@ export default function StudioAcademyPage() {
               </div>
               <p className="mt-3 text-xs text-skyLight/60">
                 <ArrowUpRight size={12} className="inline align-[-1px]" aria-hidden="true" />{" "}
-                The live Studio Academy LMS —{" "}
-                <span className="text-skyLight/85 font-medium">
-                  studioacademy.makemytechnology.com
-                </span>
-              </p>
-              <p className="mt-2 text-xs text-skyLight/60">
                 All Studio Academy certification courses (5G, 6G, AI, IoT, drones,
                 robotics and quantum):{" "}
                 <a
@@ -367,7 +361,7 @@ export default function StudioAcademyPage() {
                     </p>
                     <div className="mt-6 flex flex-wrap items-center gap-4">
                       <ButtonLink
-                        href="https://studioacademy.makemytechnology.com/"
+                        href="https://studioacademy.courses/"
                         external
                         variant="primary"
                         size="lg"
@@ -655,7 +649,7 @@ export default function StudioAcademyPage() {
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap justify-center items-center gap-4">
               <ButtonLink
-                href="https://studioacademy.makemytechnology.com/"
+                href="https://studioacademy.courses/"
                 external
                 variant="primary"
                 size="lg"
@@ -679,15 +673,14 @@ export default function StudioAcademyPage() {
                 </h2>
                 <p className="mt-2 text-sm md:text-base text-skyLight/80 max-w-2xl">
                   Studio Academy is live at
-                  <span className="text-white font-semibold [overflow-wrap:anywhere]"> studioacademy.makemytechnology.com</span> —
-                  sign in and work through every course (5G System Engineering and GNU
-                  Radio &amp; Wireless, Basics &amp; Advanced) with the AI tutor and
-                  live-equipment labs, then download your certificate of completion when
-                  you finish.
+                  <span className="text-white font-semibold [overflow-wrap:anywhere]"> studioacademy.courses</span> —
+                  sign in and work through certification courses in 5G, 6G, AI, IoT,
+                  drones, robotics and quantum, then download your certificate of
+                  completion when you finish.
                 </p>
               </div>
               <a
-                href="https://studioacademy.makemytechnology.com/"
+                href="https://studioacademy.courses/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Start learning on Studio Academy — the live learning platform"

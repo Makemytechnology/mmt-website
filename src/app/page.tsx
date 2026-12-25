@@ -17,7 +17,7 @@ const newUpdates: { text: string; href?: string; external?: boolean; isNew?: boo
   },
   {
     text: "New course: Private 5G SA with OpenAirInterface — now live on Studio Academy",
-    href: "https://studioacademy.makemytechnology.com/",
+    href: "https://studioacademy.courses/",
     external: true,
     isNew: true,
   },
@@ -188,7 +188,7 @@ export default function HomePage() {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" aria-hidden /> Now live
                 </span>
                 <a
-                  href="https://studioacademy.makemytechnology.com/"
+                  href="https://studioacademy.courses/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 rounded-full bg-coral text-white font-semibold px-5 py-2.5 text-sm shadow-lg shadow-coral/30 ring-1 ring-white/15 hover:bg-coral/90 transition whitespace-nowrap"

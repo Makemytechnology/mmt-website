@@ -114,7 +114,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} MakeMyTechnology. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <a
-              href="https://studioacademy.makemytechnology.com/"
+              href="https://studioacademy.courses/"
               className="hover:text-white/80 transition-colors"
               title="Studio Academy — 5G &amp; wireless training by MakeMyTechnology"
             >
