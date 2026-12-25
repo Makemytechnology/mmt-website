@@ -9,14 +9,9 @@ import {
   BookOpen,
   FlaskConical,
   ClipboardCheck,
-  Activity,
   BarChart3,
-  Server,
-  Layers,
   Presentation,
-  FileText,
   Award,
-  Mail,
   Download,
   Rocket,
   Handshake,
@@ -25,12 +20,13 @@ import { ButtonLink } from "@/components/Button";
 import { StatusPill } from "@/components/StatusPill";
 import { Reveal } from "@/components/Reveal";
 import { FacultyTestimonials } from "@/components/FacultyTestimonials";
-import { newlyLiveCourses, upcomingCourses } from "@/content/launch";
+import { newlyLiveCourses } from "@/content/launch";
+import { LMS_URL, chapterCount, courseCount, courseGroups, courseUrl } from "@/content/courses";
 
 export const metadata: Metadata = {
-  title: "Studio Academy — AI-Powered 5G & Wireless Learning Platform",
+  title: "Studio Academy: 5G, 6G, AI, IoT, Drone & Quantum Courses",
   description:
-    "Studio Academy is the AI-powered LMS inside MMT 5G/6G Studio: a Django learning platform with 12 courses across 5G, 6G, GNU Radio, IoT, drones, robotics, AI and quantum, an AI Tutor (Claude, GPT, Gemini, Ollama), slide-and-animation lessons, timed quizzes, and live-equipment labs on real hardware.",
+    "Studio Academy is MakeMyTechnology's online learning platform: 12 self-paced courses in 5G, 6G, GNU Radio, IoT, drones, robotics, AI and quantum, with practical labs, quizzes, an AI tutor and certificates.",
   alternates: { canonical: "/5g-6g/studio-academy" },
 };
 
@@ -39,141 +35,57 @@ const productJsonLd = {
   "@type": "Product",
   name: "MMT 5G/6G Studio — Studio Academy",
   description:
-    "AI-powered learning management system for 5G and wireless. Django LMS with 11 apps and 12 courses across 5G, 6G, GNU Radio, IoT, drones, robotics, AI and quantum, an AI Tutor spanning Claude, GPT, Gemini and Ollama, a slide-and-animation course player, timed quizzes, and live-equipment labs on real hardware (Studio Core, Studio TestBench, ADALM-Pluto, bladeRF, USRP B210).",
+    "Online learning platform with 12 self-paced courses in 5G, 6G, GNU Radio, IoT, drones, robotics, AI and quantum. Narrated lessons, practical labs on the learner's own laptop, quizzes, an AI tutor and certificates.",
   brand: { "@type": "Brand", name: "MakeMyTechnology" },
   category: "Education Technology Software",
 };
 
 const stats = [
-  { number: "12", label: "Courses" },
-  { number: "160", label: "Chapters" },
-  { number: "11", label: "Django apps" },
+  { number: String(courseCount), label: "Courses" },
+  { number: String(chapterCount), label: "Chapters" },
+  { number: String(courseGroups.length), label: "Subject areas" },
 ];
 
 const capabilities: { icon: typeof GraduationCap; title: string; description: string }[] = [
   {
-    icon: Sparkles,
-    title: "MMT-AI-Tutor",
-    description:
-      "A built-in AI tutor that answers questions in context, backed by your choice of Claude, GPT, Gemini, or a local Ollama model — no vendor lock-in.",
-  },
-  {
     icon: Presentation,
-    title: "Slide + animation player",
+    title: "Narrated lessons",
     description:
-      "Each chapter plays like a video — narrated, auto-advancing slides followed by an interactive companion animation. Keyboard-navigable, resume where you left off.",
+      "Slide lessons with narration and animation. Learn at your own pace and continue where you left off.",
   },
   {
     icon: FlaskConical,
-    title: "Live-equipment labs",
+    title: "Labs on your own laptop",
     description:
-      "Hands-on labs run real robot test suites against Studio Core and Studio TestBench — nothing runs on the learner's laptop. Results report straight back into the lesson.",
+      "Practical labs and simulations that you run on your own computer. Many results are checked automatically when you upload them.",
   },
   {
     icon: ClipboardCheck,
-    title: "Timed quizzes",
+    title: "Quizzes",
     description:
-      "Per-chapter quizzes with a countdown timer and per-question marks. Auto-graded, with progress rolled up into the learner's course completion.",
+      "Quizzes are marked automatically, so you know what you have understood before you move on.",
   },
   {
-    icon: Activity,
-    title: "Protocol Workbench",
+    icon: Sparkles,
+    title: "MMT-AI-Tutor",
     description:
-      "Inspect real logs, message-sequence charts, and counters from the Studio stack — turning captured 5G signalling into a teaching surface.",
+      "A built-in AI tutor for your course questions. It runs in your own browser, so your questions stay on your computer.",
   },
   {
     icon: BarChart3,
     title: "Progress tracking",
     description:
-      "Per-learner progress across modules, chapters, and steps, with a My Progress dashboard and per-module completion percentages.",
+      "See how far you are in each course, chapter by chapter, on your My Progress page.",
   },
   {
-    icon: Server,
-    title: "Studio runtime aware",
+    icon: Award,
+    title: "Certificates you can verify",
     description:
-      "A pre-flight panel shows Studio Core / Tester health and starts the Studio runtime on demand, so labs only run when the stack is up.",
-  },
-  {
-    icon: BookOpen,
-    title: "Courses & admin",
-    description:
-      "Django-backed course catalog with Courses, My Progress, Profile, and Admin — manage learners, content, and credentials from one console.",
-  },
-  {
-    icon: Layers,
-    title: "Concept → lab flow",
-    description:
-      "Every chapter moves from concepts and vocabulary to operations, the 5G core and RAN, signalling procedures, and finally two practical labs.",
-  },
-];
-
-const courses: {
-  code: string;
-  title: string;
-  meta: string;
-  blurb: string;
-  chapters: string[];
-}[] = [
-  {
-    code: "MMT-5G-SE",
-    title: "5G System Engineering",
-    meta: "8 chapters · concepts → live 5G SA lab",
-    blurb:
-      "A practical, end-to-end path through how 5G networks are designed, built, operated and measured — ending on a hands-on lab against a real 5G Standalone core.",
-    chapters: [
-      "Foundations",
-      "5G Fundamentals",
-      "BSS / OSS",
-      "5G Core",
-      "O-RAN",
-      "Call Flows",
-      "RF, KPIs & Drive Test",
-      "Hands-On Lab",
-    ],
-  },
-  {
-    code: "GNU-BASICS",
-    title: "GNU Radio & Wireless — Basics",
-    meta: "8 chapters · SDR from first principles",
-    blurb:
-      "Hands-on wireless & communication engineering with GNU Radio and ADALM-Pluto — the Basics track, from SDR fundamentals and DSP through analog/digital modulation to channel models.",
-    chapters: [
-      "Getting Started: SDR, GNU Radio & ADALM-Pluto",
-      "DSP Foundations",
-      "RF & Spectrum Analysis",
-      "Analog Modulation",
-      "Digital Modulation",
-      "Synchronization & Estimation",
-      "Channel Coding & Error Correction",
-      "Channel Models & Propagation",
-    ],
-  },
-  {
-    code: "GNU-ADVANCED",
-    title: "GNU Radio & Wireless — Advanced",
-    meta: "8 chapters · OFDM, MIMO, radar & cognitive radio",
-    blurb:
-      "The Advanced track — modern multi-carrier and multi-antenna systems, wireless standards (Wi-Fi → 4G/5G/6G), radar & sensing and cognitive radio, all on real SDR hardware.",
-    chapters: [
-      "OFDM & Multi-Carrier",
-      "Spread Spectrum",
-      "MIMO & Antenna Systems",
-      "Wireless Standards & Protocols (Wi-Fi → 4G/5G/6G)",
-      "Radar & Sensing",
-      "Adaptive & Cognitive Radio",
-      "Audio & Multimedia",
-      "Advanced Topics",
-    ],
+      "Each certificate can be checked online, so a college or employer can confirm it is genuine.",
   },
 ];
 
 const screenshots: { src: string; title: string; caption: string }[] = [
-  {
-    src: "/studio-academy-tutor.png",
-    title: "MMT-AI-Tutor",
-    caption:
-      "A personal AI tutor that runs on-device in the browser (≈470 MB, private) or on Claude, GPT, Gemini and Ollama.",
-  },
   {
     src: "/studio-academy-resume.png",
     title: "Resume Builder",
@@ -205,11 +117,11 @@ export default function StudioAcademyPage() {
               Studio Academy.
             </h1>
             <p className="mt-3 text-sm md:text-base italic text-coral font-display">
-              An AI-powered platform for 5G &amp; wireless.
+              Online courses in 5G, 6G, AI, IoT, drones, robotics and quantum.
             </p>
             <div className="mt-4 flex flex-wrap justify-center items-center gap-3">
-              <StatusPill tone="flagship">Shipping · v1.0</StatusPill>
-              <StatusPill tone="dev">Django LMS</StatusPill>
+              <StatusPill tone="flagship">{courseCount} courses</StatusPill>
+              <StatusPill tone="dev">Self-paced</StatusPill>
               <StatusPill tone="research">AI Tutor</StatusPill>
             </div>
           </div>
@@ -224,7 +136,7 @@ export default function StudioAcademyPage() {
               {/* Floating attention badge — links to the certification section */}
               <a
                 href="#certification"
-                aria-label="Earn a certificate for every course — jump to certification"
+                aria-label="Earn a certificate — jump to certification"
                 className="group absolute -top-3 right-3 md:-top-4 md:right-6 z-20 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-coral text-white text-xs md:text-sm font-semibold px-4 py-2 md:px-5 md:py-2.5 shadow-lg shadow-coral/40 ring-2 ring-navyDeep hover:bg-coral/90 transition focus-ring"
               >
                 <span aria-hidden className="relative flex h-2 w-2">
@@ -232,14 +144,14 @@ export default function StudioAcademyPage() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
                 </span>
                 <Award size={15} aria-hidden="true" />
-                Earn a certificate for every course
+                Earn a certificate
               </a>
               <figure className="overflow-hidden rounded-2xl ring-1 ring-inset ring-white/10 bg-black shadow-2xl">
                 <Image
-                  src="/studio-academy-courses.png"
-                  alt="Studio Academy — the Courses dashboard: three enrolled courses (5G System Engineering and GNU Radio & Wireless, Basics and Advanced) with progress and a Continue button on each."
-                  width={1920}
-                  height={602}
+                  src="/studio-academy-home.png"
+                  alt="The Studio Academy home page at studioacademy.courses, with 12 courses available and a course search."
+                  width={1440}
+                  height={568}
                   className="w-full h-auto block"
                   priority
                 />
@@ -250,16 +162,14 @@ export default function StudioAcademyPage() {
           <Reveal delay={0.1}>
             <div className="max-w-3xl mx-auto mt-8 text-center">
               <p className="lede text-white/85">
-                Studio Academy is the learning half of the MMT 5G/6G Studio — a
-                Django LMS that turns the whole Studio stack into a hands-on
-                classroom. Choose from 12 courses in 5G, 6G, GNU Radio, IoT, drones,
-                robotics, AI and quantum. The platform brings together narrated
-                slide-and-animation lessons, an AI tutor across Claude, GPT, Gemini
-                and Ollama, timed quizzes, and live-equipment labs on real hardware.
+                Studio Academy is MakeMyTechnology&apos;s online learning platform.
+                Choose from {courseCount} courses in 5G, 6G, GNU Radio, IoT, drones,
+                robotics, AI and quantum. Learn with narrated lessons, practical labs
+                on your own laptop, quizzes and an AI tutor.
               </p>
               <div className="mt-6 flex flex-wrap justify-center items-center gap-4">
                 <ButtonLink
-                  href="https://studioacademy.courses/"
+                  href={LMS_URL}
                   external
                   variant="primary"
                   size="lg"
@@ -275,14 +185,11 @@ export default function StudioAcademyPage() {
                   Request a demo
                 </ButtonLink>
                 <ButtonLink
-                  href="/documents/5g-system-engineering-syllabus"
+                  href="#courses"
                   variant="outlineLight"
                   size="lg"
                 >
-                  <FileText size={18} aria-hidden="true" /> View syllabus
-                </ButtonLink>
-                <ButtonLink href="/5g-6g/studio-core" variant="outlineLight" size="lg">
-                  Labs run on Studio Core
+                  <BookOpen size={18} aria-hidden="true" /> See all {courseCount} courses
                 </ButtonLink>
               </div>
               <p className="mt-3 text-xs text-skyLight/60">
@@ -290,7 +197,7 @@ export default function StudioAcademyPage() {
                 All Studio Academy certification courses (5G, 6G, AI, IoT, drones,
                 robotics and quantum):{" "}
                 <a
-                  href="https://studioacademy.courses/"
+                  href={LMS_URL}
                   className="text-skyLight/85 font-medium underline hover:text-white"
                 >
                   studioacademy.courses
@@ -318,15 +225,14 @@ export default function StudioAcademyPage() {
                 ))}
               </ul>
               <p className="mt-4 text-center text-xs text-skyLight/70 leading-relaxed">
-                AI Tutor across Claude / GPT / Gemini / Ollama · slides + animation ·
-                timed quizzes · live-equipment labs on the real Studio stack.
+                Narrated lessons · practical labs · quizzes · AI tutor · certificates
               </p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* NEW COURSES — now live + coming soon */}
+      {/* NEW COURSES — now live */}
       <section className="bg-navyDeep">
         <div className="container-x pb-12 md:pb-16">
           <Reveal>
@@ -355,13 +261,16 @@ export default function StudioAcademyPage() {
                       <span className="font-semibold text-white">
                         Private 5G SA with OpenAirInterface
                       </span>{" "}
-                      is live now — build your own 5G Standalone network from open-source code,
-                      with the AI tutor, hands-on labs and a certificate on completion. More
-                      tracks are on the way.
+                      and{" "}
+                      <span className="font-semibold text-white">
+                        Autonomous Drone Engineering
+                      </span>{" "}
+                      are live now. Both are hands-on, run on your own laptop and give a
+                      certificate on completion.
                     </p>
                     <div className="mt-6 flex flex-wrap items-center gap-4">
                       <ButtonLink
-                        href="https://studioacademy.courses/"
+                        href={LMS_URL}
                         external
                         variant="primary"
                         size="lg"
@@ -372,7 +281,7 @@ export default function StudioAcademyPage() {
                     </div>
                   </div>
 
-                  {/* Right — live course + coming-soon course */}
+                  {/* Right — live courses */}
                   <div className="grid gap-3">
                     {newlyLiveCourses.map((c) => (
                       <article
@@ -415,38 +324,6 @@ export default function StudioAcademyPage() {
                         ) : null}
                       </article>
                     ))}
-
-                    {upcomingCourses.map((c) => (
-                      <article
-                        key={c.code}
-                        className="rounded-xl bg-white/5 ring-1 ring-inset ring-white/10 p-4 md:p-5"
-                      >
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="inline-flex items-center rounded-full bg-white/10 text-white/70 font-mono text-[0.65rem] font-semibold px-2.5 py-0.5">
-                            {c.code}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[0.6rem] tracking-[0.14em] uppercase font-bold text-gold">
-                            <Sparkles size={11} aria-hidden="true" /> Coming soon
-                          </span>
-                        </div>
-                        <h3 className="mt-2.5 font-display text-base md:text-lg font-semibold text-white leading-snug">
-                          {c.title}
-                        </h3>
-                        <p className="mt-1.5 text-xs md:text-sm text-skyLight/75 leading-relaxed">
-                          {c.blurb}
-                        </p>
-                        <ul className="mt-3 flex flex-wrap gap-1.5">
-                          {c.tags.map((t) => (
-                            <li
-                              key={t}
-                              className="rounded-full bg-white/5 ring-1 ring-inset ring-white/10 px-2.5 py-0.5 text-[0.65rem] font-medium text-white/80"
-                            >
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                      </article>
-                    ))}
                   </div>
                 </div>
               </div>
@@ -459,11 +336,10 @@ export default function StudioAcademyPage() {
       <section className="bg-bg section-y">
         <div className="container-x">
           <Reveal>
-            <h2 className="display-h2 text-navy max-w-3xl">What it does.</h2>
+            <h2 className="display-h2 text-navy max-w-3xl">How you learn.</h2>
             <p className="mt-4 text-lg text-ink2 max-w-3xl">
-              A complete learning platform built on top of the Studio stack — teach
-              5G and wireless/SDR from first principles all the way to hands-on labs
-              on real hardware.
+              Everything you need to go from the first lesson to a finished course, in
+              one place.
             </p>
           </Reveal>
 
@@ -490,61 +366,59 @@ export default function StudioAcademyPage() {
         </div>
       </section>
 
-      {/* The courses — 12 in total, three shown in detail */}
-      <section className="bg-navyDeep text-white section-y">
+      {/* The courses — full catalogue, grouped by subject */}
+      <section id="courses" className="bg-navyDeep text-white section-y scroll-mt-24">
         <div className="container-x">
           <Reveal>
             <div className="flex items-center gap-2">
               <GraduationCap size={18} className="text-gold" aria-hidden="true" />
-              <p className="eyebrow !text-gold !mb-0">12 courses · 160 chapters</p>
+              <p className="eyebrow !text-gold !mb-0">
+                {courseCount} courses · {chapterCount} chapters
+              </p>
             </div>
             <h2 className="display-h2 text-white mt-3 max-w-3xl">The courses.</h2>
             <p className="mt-4 text-lg text-skyLight/80 max-w-3xl">
-              Studio Academy has 12 courses in 5G, 6G, GNU Radio, IoT, drones,
-              robotics, AI and quantum. Here is a closer look at three of them. See
-              the full list at{" "}
-              <a
-                href="https://studioacademy.courses/"
-                className="font-semibold text-white underline hover:text-coral [overflow-wrap:anywhere]"
-              >
-                studioacademy.courses
-              </a>
-              .
+              All courses are self-paced. Open any course to see its chapters and enrol.
             </p>
           </Reveal>
 
-          <div className="mt-10 space-y-6">
-            {courses.map((co, ci) => (
-              <Reveal key={co.code} delay={ci * 0.05}>
-                <article className="rounded-2xl bg-white/5 ring-1 ring-inset ring-white/10 p-6 md:p-7 hover:ring-coral/40 transition">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center rounded-full bg-coral/20 text-coral font-mono text-xs font-semibold px-3 py-1">
-                      {co.code}
-                    </span>
-                    <span className="text-[0.7rem] tracking-[0.16em] uppercase font-semibold text-skyLight/60">
-                      {co.meta}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-xl md:text-2xl font-semibold text-white">
-                    {co.title}
-                  </h3>
-                  <p className="mt-2 text-sm md:text-base text-skyLight/80 max-w-3xl leading-relaxed">
-                    {co.blurb}
-                  </p>
-                  <ol className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                    {co.chapters.map((ch, i) => (
-                      <li
-                        key={ch}
-                        className="flex gap-2.5 rounded-lg bg-white/5 ring-1 ring-inset ring-white/10 px-3 py-2.5"
+          <div className="mt-10 space-y-10">
+            {courseGroups.map((g) => (
+              <Reveal key={g.subject}>
+                <h3 className="font-display text-lg md:text-xl font-semibold text-gold">
+                  {g.subject}
+                </h3>
+                <ul className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {g.courses.map((co) => (
+                    <li key={co.code}>
+                      <a
+                        href={courseUrl(co.code)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex h-full flex-col rounded-2xl bg-white/5 ring-1 ring-inset ring-white/10 p-5 hover:ring-coral/50 transition focus-ring"
                       >
-                        <span className="font-mono text-xs text-coral font-semibold shrink-0">
-                          {String(i + 1).padStart(2, "0")}
+                        <h4 className="font-display text-base md:text-lg font-semibold text-white leading-snug">
+                          {co.title}
+                        </h4>
+                        <p className="mt-2 text-sm text-skyLight/80 leading-relaxed">
+                          {co.blurb}
+                        </p>
+                        <p className="mt-auto pt-4 text-xs font-medium text-white/70">
+                          {[
+                            co.hours ? `${co.hours} hours` : null,
+                            `${co.chapters} chapters`,
+                            co.level ?? null,
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-coral">
+                          View course <ArrowUpRight size={14} aria-hidden="true" />
                         </span>
-                        <span className="text-xs text-white/85 leading-snug">{ch}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </article>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </Reveal>
             ))}
           </div>
@@ -560,12 +434,11 @@ export default function StudioAcademyPage() {
               <p className="eyebrow !text-coral !mb-0">Certification</p>
             </div>
             <h2 className="display-h2 text-navy mt-3 max-w-3xl">
-              Earn a certificate for every course.
+              Finish a course. Earn your certificate.
             </h2>
             <p className="mt-4 text-lg text-ink2 max-w-3xl">
-              Complete a Studio Academy course and earn a shareable certificate of
-              completion — emailed to you automatically and downloadable any time from
-              your account.
+              Complete a Studio Academy course and earn a certificate of completion that
+              you can download, share and add to your resume.
             </p>
           </Reveal>
 
@@ -582,34 +455,6 @@ export default function StudioAcademyPage() {
             </figure>
           </Reveal>
 
-          {/* Certificates you can earn — one per course */}
-          <Reveal delay={0.12}>
-            <p className="mt-14 text-center text-[0.65rem] tracking-[0.2em] uppercase font-bold text-navy/50">
-              Some of the certificates you can earn
-            </p>
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
-              {courses.map((co) => (
-                <article
-                  key={co.code}
-                  className="rounded-2xl bg-white ring-1 ring-line p-6 text-center hover:ring-coral/40 hover:shadow-md transition"
-                >
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-coralLight text-coral">
-                    <Award size={24} strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <span className="mt-4 block font-mono text-xs font-semibold text-coral">
-                    {co.code}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-lg font-semibold text-navy leading-snug">
-                    {co.title}
-                  </h3>
-                  <p className="mt-2 text-xs tracking-wide uppercase font-semibold text-muted">
-                    Certificate of Completion
-                  </p>
-                </article>
-              ))}
-            </div>
-          </Reveal>
-
           {/* How it works — 3 steps */}
           <Reveal delay={0.16}>
             <ol className="mt-12 grid gap-4 sm:grid-cols-3 max-w-4xl mx-auto">
@@ -621,13 +466,13 @@ export default function StudioAcademyPage() {
                 },
                 {
                   icon: Award,
-                  title: "Request your certificate",
-                  body: "Ask for your certificate from your account — approved by the Studio Academy admin.",
+                  title: "Get your certificate",
+                  body: "Open My Certificates in your account. If it asks you to request the certificate, our team reviews and approves it.",
                 },
                 {
-                  icon: Mail,
-                  title: "Emailed & downloadable",
-                  body: "It's emailed to you automatically and downloadable any time — share it or add it to your resume.",
+                  icon: Download,
+                  title: "Download and share",
+                  body: "Download it any time, share it or add it to your resume. Anyone can check online that it is genuine.",
                 },
               ].map((step, i) => {
                 const Icon = step.icon;
@@ -656,7 +501,7 @@ export default function StudioAcademyPage() {
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap justify-center items-center gap-4">
               <ButtonLink
-                href="https://studioacademy.courses/"
+                href={LMS_URL}
                 external
                 variant="primary"
                 size="lg"
@@ -687,7 +532,7 @@ export default function StudioAcademyPage() {
                 </p>
               </div>
               <a
-                href="https://studioacademy.courses/"
+                href={LMS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Start learning on Studio Academy — the live learning platform"
@@ -747,15 +592,14 @@ export default function StudioAcademyPage() {
           <Reveal>
             <h2 className="display-h3 text-navy">Inside the platform.</h2>
             <p className="mt-2 text-sm text-muted max-w-2xl">
-              An on-device AI tutor and a resume builder — all part of the live Studio
-              Academy platform.
+              The resume builder adds your course progress to your resume for you.
             </p>
           </Reveal>
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="mt-8 grid grid-cols-1 gap-6 max-w-3xl mx-auto">
             {screenshots.map((s, i) => (
               <Reveal key={s.src} delay={i * 0.06}>
                 <figure className="group overflow-hidden rounded-2xl ring-1 ring-line shadow-md bg-navyDeep">
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <div className="relative aspect-[1920/890] overflow-hidden">
                     <Image
                       src={s.src}
                       alt={`${s.title} — ${s.caption}`}

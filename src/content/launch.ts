@@ -1,9 +1,6 @@
 /**
- * New & upcoming Studio Academy courses (source: the live LMS).
- *
- * `newlyLiveCourses` are already published and link to the LMS.
- * `upcomingCourses` are announced but not yet uploaded — no launch date yet,
- * so there is no countdown.
+ * New Studio Academy courses to highlight (source: the live LMS).
+ * The full catalogue is in `courses.ts`.
  */
 export type Course = {
   code: string;
@@ -22,17 +19,14 @@ export const newlyLiveCourses: Course[] = [
     blurb:
       "Build a complete private 5G Standalone network from open-source code on your own laptop — the OpenAirInterface 5G Core, gNB and nrUE in the RF simulator — and read it at every layer in Wireshark. No radio hardware needed; optional chapters move the gNB onto a real USRP B210.",
     tags: ["5G SA · OAI", "RF simulator", "USRP B210 (optional)"],
-    href: "https://studioacademy.courses/",
+    href: "https://studioacademy.courses/courses/MMT-OAI-USRP/",
   },
-];
-
-/** Announced but not yet uploaded — no launch date yet. */
-export const upcomingCourses: Course[] = [
   {
-    code: "DRONE",
-    title: "Drone Technology & UAV Systems",
+    code: "DRONE-ENGINEERING",
+    title: "Autonomous Drone Engineering",
     blurb:
-      "Hands-on training in drone hardware, flight control, and autonomous UAV systems — a brand-new track.",
-    tags: ["Flight control", "Aerial imaging"],
+      "Learn how a drone really works, one part at a time: airframe, power, flight controller, motors, sensors, radio links and autonomy, with simulations on your own computer.",
+    tags: ["Flight control", "Sensors", "Autonomy"],
+    href: "https://studioacademy.courses/courses/DRONE-ENGINEERING/",
   },
 ];

@@ -90,13 +90,12 @@ export const studioProducts: StudioProduct[] = [
     sub: "AI-Powered LMS",
     icon: GraduationCap,
     href: "/5g-6g/studio-academy",
-    doc: { href: "/documents/5g-system-engineering-syllabus", label: "Syllabus" },
     visit: { href: "https://studioacademy.courses/", label: "Visit here" },
     bullets: [
-      "Django LMS with 11 apps",
-      "AI Tutor across Claude, GPT, Gemini, Ollama",
-      "Protocol Workbench: logs, MSC, counters",
-      "Labs and assessments",
+      "12 self-paced courses, 5G to quantum",
+      "Practical labs on your own laptop",
+      "Built-in AI tutor",
+      "Quizzes and certificates",
     ],
   },
 ];

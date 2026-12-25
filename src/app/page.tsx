@@ -17,15 +17,20 @@ const newUpdates: { text: string; href?: string; external?: boolean; isNew?: boo
   },
   {
     text: "New course: Private 5G SA with OpenAirInterface — now live on Studio Academy",
-    href: "https://studioacademy.courses/",
+    href: "https://studioacademy.courses/courses/MMT-OAI-USRP/",
     external: true,
     isNew: true,
   },
   {
-    text: "Earn a certificate for every Studio Academy course",
-    href: "/5g-6g/studio-academy#certification",
+    text: "12 courses on Studio Academy: 5G, 6G, IoT, drones, robotics, AI and quantum",
+    href: "/5g-6g/studio-academy#courses",
   },
-  { text: "Drone Technology & UAV Systems course — coming soon" },
+  {
+    text: "New course: Autonomous Drone Engineering — now live on Studio Academy",
+    href: "https://studioacademy.courses/courses/DRONE-ENGINEERING/",
+    external: true,
+    isNew: true,
+  },
   { text: "MakeMyTechnology is now an NVIDIA Inception Program member" },
 ];
 
@@ -121,7 +126,7 @@ export default function HomePage() {
                     Certified courses — earn a certificate
                   </span>
                   <span className="block text-[0.7rem] text-muted leading-snug">
-                    Studio Academy · 5G &amp; wireless
+                    Studio Academy · 12 courses
                   </span>
                 </span>
                 <ArrowRight
@@ -180,7 +185,7 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-1.5 text-sm text-skyLight/75 max-w-xl">
                   Build your own 5G Standalone network from open-source code — hands-on, with a
-                  certificate on completion. Drone Technology &amp; UAV Systems is coming soon.
+                  certificate on completion. Autonomous Drone Engineering is live too.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 shrink-0">
@@ -188,7 +193,7 @@ export default function HomePage() {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" aria-hidden /> Now live
                 </span>
                 <a
-                  href="https://studioacademy.courses/"
+                  href="https://studioacademy.courses/courses/MMT-OAI-USRP/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 rounded-full bg-coral text-white font-semibold px-5 py-2.5 text-sm shadow-lg shadow-coral/30 ring-1 ring-white/15 hover:bg-coral/90 transition whitespace-nowrap"
