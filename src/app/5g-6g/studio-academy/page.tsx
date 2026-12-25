@@ -30,7 +30,7 @@ import { newlyLiveCourses, upcomingCourses } from "@/content/launch";
 export const metadata: Metadata = {
   title: "Studio Academy — AI-Powered 5G & Wireless Learning Platform",
   description:
-    "Studio Academy is the AI-powered LMS inside MMT 5G/6G Studio: a Django learning platform with three courses — 5G System Engineering plus GNU Radio & Wireless (Basics and Advanced) — an AI Tutor (Claude, GPT, Gemini, Ollama), slide-and-animation lessons, timed quizzes, and live-equipment labs on real hardware.",
+    "Studio Academy is the AI-powered LMS inside MMT 5G/6G Studio: a Django learning platform with 12 courses across 5G, 6G, GNU Radio, IoT, drones, robotics, AI and quantum, an AI Tutor (Claude, GPT, Gemini, Ollama), slide-and-animation lessons, timed quizzes, and live-equipment labs on real hardware.",
   alternates: { canonical: "/5g-6g/studio-academy" },
 };
 
@@ -39,14 +39,14 @@ const productJsonLd = {
   "@type": "Product",
   name: "MMT 5G/6G Studio — Studio Academy",
   description:
-    "AI-powered learning management system for 5G and wireless. Django LMS with 11 apps and three courses — 5G System Engineering plus GNU Radio & Wireless (Basics and Advanced) — an AI Tutor spanning Claude, GPT, Gemini and Ollama, a slide-and-animation course player, timed quizzes, and live-equipment labs on real hardware (Studio Core, Studio TestBench, ADALM-Pluto, bladeRF, USRP B210).",
+    "AI-powered learning management system for 5G and wireless. Django LMS with 11 apps and 12 courses across 5G, 6G, GNU Radio, IoT, drones, robotics, AI and quantum, an AI Tutor spanning Claude, GPT, Gemini and Ollama, a slide-and-animation course player, timed quizzes, and live-equipment labs on real hardware (Studio Core, Studio TestBench, ADALM-Pluto, bladeRF, USRP B210).",
   brand: { "@type": "Brand", name: "MakeMyTechnology" },
   category: "Education Technology Software",
 };
 
 const stats = [
-  { number: "3", label: "Courses" },
-  { number: "24", label: "Chapters" },
+  { number: "12", label: "Courses" },
+  { number: "160", label: "Chapters" },
   { number: "11", label: "Django apps" },
 ];
 
@@ -252,8 +252,8 @@ export default function StudioAcademyPage() {
               <p className="lede text-white/85">
                 Studio Academy is the learning half of the MMT 5G/6G Studio — a
                 Django LMS that turns the whole Studio stack into a hands-on
-                classroom. Three guided courses — 5G System Engineering plus GNU
-                Radio &amp; Wireless at Basics and Advanced levels — with narrated
+                classroom. Choose from 12 courses in 5G, 6G, GNU Radio, IoT, drones,
+                robotics, AI and quantum. The platform brings together narrated
                 slide-and-animation lessons, an AI tutor across Claude, GPT, Gemini
                 and Ollama, timed quizzes, and live-equipment labs on real hardware.
               </p>
@@ -490,19 +490,26 @@ export default function StudioAcademyPage() {
         </div>
       </section>
 
-      {/* The courses — 3 tracks */}
+      {/* The courses — 12 in total, three shown in detail */}
       <section className="bg-navyDeep text-white section-y">
         <div className="container-x">
           <Reveal>
             <div className="flex items-center gap-2">
               <GraduationCap size={18} className="text-gold" aria-hidden="true" />
-              <p className="eyebrow !text-gold !mb-0">3 courses · 24 chapters</p>
+              <p className="eyebrow !text-gold !mb-0">12 courses · 160 chapters</p>
             </div>
             <h2 className="display-h2 text-white mt-3 max-w-3xl">The courses.</h2>
             <p className="mt-4 text-lg text-skyLight/80 max-w-3xl">
-              Three guided tracks on one platform — 5G System Engineering plus GNU
-              Radio &amp; Wireless at Basics and Advanced levels. Every chapter moves
-              from concepts and animations to a quiz and a hands-on lab.
+              Studio Academy has 12 courses in 5G, 6G, GNU Radio, IoT, drones,
+              robotics, AI and quantum. Here is a closer look at three of them. See
+              the full list at{" "}
+              <a
+                href="https://studioacademy.courses/"
+                className="font-semibold text-white underline hover:text-coral [overflow-wrap:anywhere]"
+              >
+                studioacademy.courses
+              </a>
+              .
             </p>
           </Reveal>
 
@@ -578,7 +585,7 @@ export default function StudioAcademyPage() {
           {/* Certificates you can earn — one per course */}
           <Reveal delay={0.12}>
             <p className="mt-14 text-center text-[0.65rem] tracking-[0.2em] uppercase font-bold text-navy/50">
-              Certificates you can earn
+              Some of the certificates you can earn
             </p>
             <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
               {courses.map((co) => (
